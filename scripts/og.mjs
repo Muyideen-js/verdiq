@@ -23,15 +23,18 @@ const svg = `
   <rect width="1200" height="630" fill="url(#grid)"/>
   <rect width="1200" height="630" fill="url(#g1)"/>
   <rect width="1200" height="630" fill="url(#g2)"/>
-  <g transform="translate(80 86)">
-    <circle cx="30" cy="30" r="26" fill="none" stroke="${accent}" stroke-width="6"/>
-    <path d="M30 4a26 26 0 0 0 0 52z" fill="${primary}"/>
-    <path d="M30 0v60" stroke="#F2F2F7" stroke-width="4" stroke-linecap="round"/>
-    <text x="80" y="44" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="42" fill="#F2F2F7" letter-spacing="1">${brand}</text>
+  <g transform="translate(80 80)">
+    <svg width="64" height="64" viewBox="0 0 40 40">
+      <defs><linearGradient id="lm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B82FF"/><stop offset="1" stop-color="#1C3FE0"/></linearGradient></defs>
+      <rect width="40" height="40" rx="11" fill="url(#lm)"/>
+      <path d="M10.5 12.5 17.6 28" stroke="#fff" stroke-opacity=".5" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M17.6 28 29.5 9.5" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+    </svg>
+    <text x="82" y="47" font-family="Arial Black, Segoe UI, Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="-2" fill="#F7F7F7">${brand.toLowerCase()}</text>
   </g>
-  <text x="80" y="300" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="86" fill="#F2F2F7">Every debate</text>
-  <text x="80" y="398" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="86" fill="#F2F2F7">is a <tspan fill="url(#t)">market.</tspan></text>
-  <text x="80" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#8A8AA3">Stake on opinions. Mint Opinion Stocks. Earn with $${ticker}.</text>
+  <text x="80" y="300" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="86" fill="#F7F7F7">Opinion markets</text>
+  <text x="80" y="398" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="86" fill="#F7F7F7">for every <tspan fill="url(#t)">argument.</tspan></text>
+  <text x="80" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#A1A1A1">Back your view. Win the pool. Earn with $${ticker}.</text>
   <g transform="translate(80 512)">
     <rect width="660" height="22" rx="11" fill="#ffffff" fill-opacity="0.06"/>
     <rect width="420" height="22" rx="11" fill="${primary}"/>

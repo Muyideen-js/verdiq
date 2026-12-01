@@ -1,14 +1,16 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
+import { AppLayout } from "./components/app/AppLayout";
 import Home from "./pages/Home";
 
 const Markets = lazy(() => import("./pages/Markets"));
 const MarketDetail = lazy(() => import("./pages/MarketDetail"));
+const Proposals = lazy(() => import("./pages/Proposals"));
 const Stocks = lazy(() => import("./pages/Stocks"));
-const Leaderboard = lazy(() => import("./pages/Leaderboard"));
-const Create = lazy(() => import("./pages/Create"));
+const Social = lazy(() => import("./pages/Social"));
+const Live = lazy(() => import("./pages/Live"));
 const Docs = lazy(() => import("./pages/Docs"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -24,26 +26,41 @@ function ScrollManager() {
   return null;
 }
 
+const Fallback = () => <div className="min-h-[70vh]" />;
+const app = (el: JSX.Element) => (
+  <AppLayout>
+    <Suspense fallback={<Fallback />}>{el}</Suspense>
+  </AppLayout>
+);
+
 export default function App() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <>
       <ScrollManager />
-      <Navbar />
-      <main className="flex-1">
-        <Suspense fallback={<div className="min-h-[70vh]" />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/markets" element={<Markets />} />
-            <Route path="/market/:id" element={<MarketDetail />} />
-            <Route path="/stocks" element={<Stocks />} />
-            <Route path="/leaderboard" element={<Leaderboard />} />
-            <Route path="/create" element={<Create />} />
-            <Route path="/docs" element={<Docs />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </main>
-      <Footer />
-    </div>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <div className="flex min-h-screen flex-col">
+              <Navbar />
+              <main className="flex-1">
+                <Home />
+              </main>
+              <Footer />
+            </div>
+          }
+        />
+        <Route path="/markets" element={app(<Markets />)} />
+        <Route path="/market/:id" element={app(<MarketDetail />)} />
+        <Route path="/proposals" element={app(<Proposals />)} />
+        <Route path="/create" element={<Navigate to="/proposals?create=1" replace />} />
+        <Route path="/stocks" element={app(<Stocks />)} />
+        <Route path="/social" element={app(<Social />)} />
+        <Route path="/leaderboard" element={<Navigate to="/social" replace />} />
+        <Route path="/live" element={app(<Live />)} />
+        <Route path="/docs" element={app(<Docs />)} />
+        <Route path="*" element={app(<NotFound />)} />
+      </Routes>
+    </>
   );
 }

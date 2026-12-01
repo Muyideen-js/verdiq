@@ -14,9 +14,12 @@ export interface OpinionStock {
   supply: number;
   settledDaysAgo: number;
   history: number[];
+  change1h: number;
+  totalVolume: number;
+  mcap: number;
 }
 
-type Seed = Omit<OpinionStock, "history" | "id"> & { id?: string };
+type Seed = Omit<OpinionStock, "history" | "id" | "change1h" | "totalVolume" | "mcap"> & { id?: string };
 
 const seeds: Seed[] = [
   { ticker: "JOLLOF", debate: "Whose jollof is the best?", winner: "Nigeria", category: "Culture", price: 0.0842, change24h: 18.4, volume24h: 412_300, holders: 6_210, supply: 10_000_000, settledDaysAgo: 41 },
@@ -30,6 +33,12 @@ const seeds: Seed[] = [
   { ticker: "VINYL", debate: "Vinyl outsells CDs again?", winner: "Yes", category: "Culture", price: 0.0207, change24h: 4.4, volume24h: 61_300, holders: 1_654, supply: 10_000_000, settledDaysAgo: 55 },
   { ticker: "CEREAL", debate: "Is cereal a soup?", winner: "No", category: "Memes", price: 0.0158, change24h: 23.7, volume24h: 97_200, holders: 3_311, supply: 10_000_000, settledDaysAgo: 19 },
   { ticker: "L2SZN", debate: "L2s matter more than L1s by 2026?", winner: "No", category: "Crypto", price: 0.0334, change24h: -5.2, volume24h: 145_700, holders: 2_560, supply: 10_000_000, settledDaysAgo: 47 },
+  { ticker: "STORY", debate: "Single-player stories beat online games?", winner: "Single-player", category: "Gaming", price: 0.0264, change24h: 7.9, volume24h: 88_400, holders: 2_214, supply: 10_000_000, settledDaysAgo: 21 },
+  { ticker: "COOP", debate: "Co-op beats competitive multiplayer?", winner: "Co-op", category: "Gaming", price: 0.0143, change24h: -4.1, volume24h: 39_700, holders: 1_266, supply: 10_000_000, settledDaysAgo: 58 },
+  { ticker: "4DAY", debate: "Four-day week beats five?", winner: "Four days", category: "Business", price: 0.0391, change24h: 12.6, volume24h: 156_200, holders: 3_480, supply: 10_000_000, settledDaysAgo: 16 },
+  { ticker: "BOOT", debate: "Bootstrapped beats VC-backed?", winner: "Bootstrapped", category: "Business", price: 0.0226, change24h: -2.4, volume24h: 67_900, holders: 1_903, supply: 10_000_000, settledDaysAgo: 39 },
+  { ticker: "BREW", debate: "Coffee beats tea as a daily habit?", winner: "Coffee", category: "Lifestyle", price: 0.0187, change24h: 5.5, volume24h: 71_300, holders: 2_655, supply: 10_000_000, settledDaysAgo: 24 },
+  { ticker: "CITY", debate: "City life beats country life?", winner: "City", category: "Lifestyle", price: 0.0112, change24h: -6.8, volume24h: 33_100, holders: 1_087, supply: 10_000_000, settledDaysAgo: 71 },
   { ticker: "DERBY", debate: "Derby matches beat finals for drama?", winner: "Yes", category: "Sports", price: 0.0189, change24h: 3.3, volume24h: 43_800, holders: 1_398, supply: 10_000_000, settledDaysAgo: 66 },
 ];
 
@@ -40,5 +49,8 @@ export const STOCKS: OpinionStock[] = seeds.map((s) => {
     ...s,
     id: s.ticker.toLowerCase(),
     history: walk(seed, 48, start, s.price, s.price * 0.06, s.price * 0.15).map((v) => +v.toFixed(6)),
+    change1h: +((((seed % 200) - 90) / 20)).toFixed(1),
+    totalVolume: s.volume24h * (4 + (seed % 9)),
+    mcap: s.price * s.supply,
   };
 });

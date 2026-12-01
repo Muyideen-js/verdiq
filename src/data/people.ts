@@ -10,6 +10,14 @@ export const HANDLES = [
   "lagosledger", "berlinbacker", "tokyotakes", "saopaulosays", "seoulsignal", "nairobinode",
 ];
 
+/** Display name for a handle, e.g. "opinion_whale" -> "Opinion Whale". */
+export const displayName = (h: string) =>
+  h
+    .replace(/^0x/, "0x ")
+    .split(/[_\s]+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
 export interface Predictor {
   handle: string;
   accuracy: number;

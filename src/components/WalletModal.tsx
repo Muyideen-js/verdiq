@@ -5,11 +5,13 @@ import { CONFIG } from "../config";
 
 const WalletCtx = createContext<() => void>(() => {});
 
+/** Official wallet icons, as shipped in each wallet's Solana adapter package. */
 const WALLETS = [
-  { name: "Phantom", tag: "Popular", from: "#7B61FF", to: "#AB9FF2" },
-  { name: "Solflare", tag: "", from: "#FC7227", to: "#FFC10B" },
-  { name: "Backpack", tag: "", from: "#E33E3F", to: "#FF8A8A" },
+  { name: "Phantom", tag: "Popular", icon: "/wallets/phantom.svg" },
+  { name: "Solflare", tag: "", icon: "/wallets/solflare.svg" },
+  { name: "Backpack", tag: "", icon: "/wallets/backpack.png" },
 ];
+const iconOf = (name: string) => WALLETS.find((w) => w.name === name)?.icon;
 
 type Phase = { kind: "list" } | { kind: "connecting"; wallet: string } | { kind: "soon"; wallet: string };
 
@@ -72,12 +74,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
                       onClick={() => setPhase({ kind: "connecting", wallet: w.name })}
                       className="flex w-full items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3.5 text-left transition hover:border-primary/50 hover:bg-white/[0.05]"
                     >
-                      <span
-                        className="grid h-10 w-10 place-items-center rounded-xl font-display text-lg font-bold text-white"
-                        style={{ background: `linear-gradient(135deg, ${w.from}, ${w.to})` }}
-                      >
-                        {w.name[0]}
-                      </span>
+                      <img src={w.icon} alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
                       <span className="flex-1 font-semibold">{w.name}</span>
                       {w.tag && <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">{w.tag}</span>}
                     </button>
@@ -90,7 +87,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
               {phase.kind === "connecting" && (
                 <div className="flex flex-col items-center py-10 text-center">
-                  <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                  <span className="relative grid h-16 w-16 place-items-center">
+                    <Loader2 className="absolute h-16 w-16 animate-spin text-primary/60" strokeWidth={1.2} />
+                    <img src={iconOf(phase.wallet)} alt="" className="h-10 w-10 rounded-xl" />
+                  </span>
                   <p className="mt-4 font-semibold">Connecting to {phase.wallet}…</p>
                   <p className="mt-1 text-sm text-muted">Approve the request in your wallet.</p>
                 </div>
@@ -98,9 +98,12 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
               {phase.kind === "soon" && (
                 <div className="flex flex-col items-center py-8 text-center">
-                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-primary/15">
-                    <Rocket className="h-7 w-7 text-primary" />
-                  </div>
+                  <span className="relative">
+                    <img src={iconOf(phase.wallet)} alt="" className="h-14 w-14 rounded-2xl" />
+                    <span className="absolute -bottom-1.5 -right-1.5 grid h-7 w-7 place-items-center rounded-full bg-primary ring-4 ring-surface">
+                      <Rocket className="h-3.5 w-3.5 text-white" />
+                    </span>
+                  </span>
                   <p className="mt-4 font-display text-lg font-bold">Wallet connection opens at launch</p>
                   <p className="mt-1 max-w-xs text-sm text-muted">
                     Staking goes live with ${CONFIG.ticker}. Until then, explore every debate, stock and leaderboard freely.

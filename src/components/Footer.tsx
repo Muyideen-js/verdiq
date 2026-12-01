@@ -1,70 +1,52 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Send } from "lucide-react";
 import { CONFIG } from "../config";
 import { CABlock, XIcon } from "./CABlock";
-import { Logo } from "./ui";
 
-const COLS = [
-  {
-    title: "Product",
-    links: [
-      { to: "/markets", label: "Markets" },
-      { to: "/stocks", label: "Opinion Stocks" },
-      { to: "/leaderboard", label: "Leaderboard" },
-      { to: "/create", label: "Create a debate" },
-    ],
-  },
-  {
-    title: "Learn",
-    links: [
-      { to: "/docs", label: "Docs" },
-      { to: "/#how", label: "How it works" },
-      { to: "/#tokenomics", label: `$${CONFIG.ticker} tokenomics` },
-      { to: "/#faq", label: "FAQ" },
-    ],
-  },
+const PAGES = [
+  { to: "/markets", label: "Markets" },
+  { to: "/stocks", label: "Opinion Stocks" },
+  { to: "/leaderboard", label: "Leaderboard" },
+  { to: "/create", label: "Create" },
+  { to: "/docs", label: "Docs" },
 ];
+
+/** Badge-style link, shaped like an app-store badge. */
+function Badge({ href, icon, top, main }: { href: string; icon: ReactNode; top: string; main: string }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-[7px] border border-white/40 bg-black px-3 py-1.5 transition hover:border-white/70">
+      {icon}
+      <span className="text-left leading-none">
+        <span className="block text-[9px] font-medium tracking-wide">{top}</span>
+        <span className="block text-[17px] font-semibold tracking-tight">{main}</span>
+      </span>
+    </a>
+  );
+}
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-white/[0.06] bg-surface/40">
-      <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="space-y-5">
-          <Logo size="lg" />
-          <p className="max-w-sm text-sm text-muted">{CONFIG.tagline} The market for everything without a referee, built on {CONFIG.chain}.</p>
+    <footer className="mx-auto mt-24 w-full max-w-[1280px] px-4 sm:px-8 lg:px-[112px]">
+      <div className="border-t border-white/[0.08] py-9 text-center">
+        <div className="flex flex-wrap items-center justify-center gap-5">
+          <Badge href={CONFIG.socials.x} icon={<XIcon className="h-5 w-5" />} top="FOLLOW US ON" main="X / Twitter" />
+          <Badge href={CONFIG.socials.telegram} icon={<Send className="h-5 w-5" />} top="JOIN US ON" main="Telegram" />
+        </div>
+        <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-muted" aria-label="Pages">
+          {PAGES.map((p) => (
+            <Link key={p.to} to={p.to} className="transition hover:text-ink">
+              {p.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-5 flex justify-center [&>div]:justify-center">
           <CABlock variant="inline" />
         </div>
-        {COLS.map((c) => (
-          <div key={c.title}>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted">{c.title}</p>
-            <ul className="space-y-2.5 text-sm">
-              {c.links.map((l) => (
-                <li key={l.label}>
-                  <Link to={l.to} className="text-ink/80 transition hover:text-primary">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted">Community</p>
-          <div className="flex gap-2">
-            <a href={CONFIG.socials.x} target="_blank" rel="noreferrer" aria-label="X" className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] transition hover:border-primary/50 hover:text-primary">
-              <XIcon />
-            </a>
-            <a href={CONFIG.socials.telegram} target="_blank" rel="noreferrer" aria-label="Telegram" className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] transition hover:border-primary/50 hover:text-primary">
-              <Send className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-      </div>
-      <div className="border-t border-white/[0.06]">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {CONFIG.brandName}. Demo data shown before launch.</p>
-          <p>Nothing here is financial advice. Opinion markets carry risk; only stake what you can lose.</p>
-        </div>
+        <p className="mt-6 text-[13px] font-medium">{CONFIG.tagline}</p>
+        <p className="mt-2 text-[11px] text-muted">
+          © {new Date().getFullYear()} {CONFIG.brandName}. Demo data shown before launch. Nothing here is financial advice.
+        </p>
       </div>
     </footer>
   );

@@ -1,115 +1,126 @@
-import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { LayoutGrid, Search, SearchX } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { Bookmark, ChevronLeft, ChevronRight, HelpCircle, Plus, SlidersHorizontal } from "lucide-react";
 import { CATEGORIES, type Category } from "../data/markets";
+import { EVENTS } from "../data/events";
 import { useLive } from "../lib/live";
-import { num, usd } from "../lib/format";
-import { MarketCard } from "../components/MarketCard";
-import { CATEGORY_ICON, LiveDot } from "../components/ui";
-import { LiveTicker } from "../components/LiveTicker";
+import { APP_WRAP, useCategory } from "../components/app/AppLayout";
+import { CategoryStocksCard, EventCard, MarketCard, StockCard } from "../components/app/Cards";
+import { FeaturedMarket, HotTakes, PrizePools } from "../components/app/Featured";
+import { Reveal } from "../components/ui";
 
-type Sort = "trending" | "ending" | "pool";
-const SORTS: { id: Sort; label: string }[] = [
-  { id: "trending", label: "Trending" },
-  { id: "ending", label: "Ending soon" },
-  { id: "pool", label: "Biggest pool" },
-];
+function SectionTitle({ title, to, onPrev, onNext, extra }: { title: string; to: string; onPrev?: () => void; onNext?: () => void; extra?: ReactNode }) {
+  return (
+    <div className="mb-4 flex items-center justify-between">
+      <Link to={to} className="group flex items-center gap-1 text-[20px] font-semibold tracking-tight">
+        {title} <ChevronRight className="h-4 w-4 text-ink/60 transition group-hover:translate-x-0.5" />
+      </Link>
+      <div className="flex items-center gap-3 text-ink/70">
+        {extra}
+        {onPrev && (
+          <button onClick={onPrev} aria-label={`Previous ${title}`} className="hover:text-ink">
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+        )}
+        {onNext && (
+          <button onClick={onNext} aria-label={`Next ${title}`} className="hover:text-ink">
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** One category: three market cards that page with the arrows, then its Opinion Stocks. */
+function CategorySection({ category }: { category: Category }) {
+  const { markets, stocks } = useLive();
+  const list = markets.filter((m) => m.category === category);
+  const ss = stocks.filter((s) => s.category === category).slice(0, 2);
+  const [page, setPage] = useState(0);
+  const pages = Math.max(1, list.length - 2);
+  const shown = list.length <= 3 ? list : Array.from({ length: 3 }, (_, k) => list[(page + k) % list.length]);
+  return (
+    <Reveal>
+      <section className="mt-12">
+        <SectionTitle title={category} to={`/markets?category=${category}`} onPrev={() => setPage((p) => (p - 1 + pages) % pages)} onNext={() => setPage((p) => (p + 1) % pages)} />
+        <div className="grid gap-4 md:grid-cols-3">
+          {shown.map((m) => (
+            <MarketCard key={m.id} m={m} />
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <CategoryStocksCard category={category} />
+          {ss.map((s) => (
+            <StockCard key={s.id} s={s} />
+          ))}
+        </div>
+      </section>
+    </Reveal>
+  );
+}
 
 export default function Markets() {
   const { markets } = useLive();
-  const [cat, setCat] = useState<Category | "All">("All");
-  const [q, setQ] = useState("");
-  const [sort, setSort] = useState<Sort>("trending");
+  const [cat] = useCategory();
+  const [livePage, setLivePage] = useState(0);
+  const hot = markets.filter((m) => m.hot);
+  const upcoming = EVENTS.filter((e) => e.startsIn > 0);
+  const liveShown = Array.from({ length: 3 }, (_, k) => upcoming[(livePage + k) % upcoming.length]);
 
-  const list = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    const filtered = markets.filter(
-      (m) => (cat === "All" || m.category === cat) && (!s || `${m.question} ${m.a} ${m.b} ${m.category}`.toLowerCase().includes(s)),
+  if (cat !== "All") {
+    const list = markets.filter((m) => m.category === cat);
+    return (
+      <div className={`${APP_WRAP} pt-6`}>
+        <h1 className="text-[28px] font-semibold tracking-tight">{cat}</h1>
+        <p className="mt-1 text-sm text-muted">{list.length} live debates</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {list.map((m) => (
+            <MarketCard key={m.id} m={m} />
+          ))}
+        </div>
+        <CategorySection category={cat} />
+      </div>
     );
-    return filtered.sort((a, b) => (sort === "ending" ? a.endsAt - b.endsAt : sort === "pool" ? b.pool - a.pool : b.vol24h - a.vol24h));
-  }, [markets, cat, q, sort]);
-
-  const totalPool = markets.reduce((s, m) => s + m.pool, 0);
-  const totalTraders = markets.reduce((s, m) => s + m.traders, 0);
+  }
 
   return (
-    <>
-      <section className="container-x pb-8 pt-12">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <span className="eyebrow">
-              <LiveDot color="bg-primary" /> {markets.length} live debates
-            </span>
-            <h1 className="mt-4 font-display text-4xl font-bold sm:text-5xl">Markets</h1>
-            <p className="mt-2 text-muted">Pick a debate. Back a side. Watch the crowd move.</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:flex">
-            <div className="card px-4 py-3">
-              <p className="text-xs text-muted">Open interest</p>
-              <p className="font-display text-xl font-bold tabular-nums">{usd(totalPool, 2)}</p>
-            </div>
-            <div className="card px-4 py-3">
-              <p className="text-xs text-muted">Active traders</p>
-              <p className="font-display text-xl font-bold tabular-nums">{num(totalTraders)}</p>
-            </div>
-          </div>
+    <div className={`${APP_WRAP} pt-6`}>
+      <div className="grid gap-4 lg:grid-cols-[1.55fr_1fr]">
+        <FeaturedMarket markets={hot.length ? hot : markets} />
+        <div className="flex flex-col gap-4">
+          <HotTakes markets={hot.length ? hot : markets} />
+          <PrizePools markets={markets} />
         </div>
-      </section>
-      <LiveTicker />
-      <section className="container-x pt-8">
-        <div className="sticky top-16 z-30 -mx-4 mb-8 border-b border-white/[0.06] bg-bg/85 px-4 py-4 backdrop-blur-xl sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-            <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1">
-              {(["All", ...CATEGORIES] as const).map((c) => {
-                const Icon = c === "All" ? LayoutGrid : CATEGORY_ICON[c];
-                const active = cat === c;
-                return (
-                  <button
-                    key={c}
-                    onClick={() => setCat(c)}
-                    className={`relative flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${active ? "text-white" : "text-muted hover:text-ink"}`}
-                  >
-                    {active && <motion.span layoutId="cat-pill" className="absolute inset-0 rounded-xl bg-primary" transition={{ type: "spring", damping: 26, stiffness: 300 }} />}
-                    <Icon className="relative h-4 w-4" />
-                    <span className="relative">{c}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="flex flex-1 gap-2 lg:justify-end">
-              <label className="relative flex-1 lg:max-w-xs">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search debates" className="input !pl-9" />
-              </label>
-              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="input !w-auto cursor-pointer" aria-label="Sort">
-                {SORTS.map((s) => (
-                  <option key={s.id} value={s.id} className="bg-surface">
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
+      </div>
 
-        {list.length === 0 ? (
-          <div className="card flex flex-col items-center py-20 text-center">
-            <SearchX className="h-10 w-10 text-muted" />
-            <p className="mt-4 font-display text-lg font-bold">No debates match that</p>
-            <p className="text-sm text-muted">Try a different search, or draft the debate yourself.</p>
-          </div>
-        ) : (
-          <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {list.map((m) => (
-                <motion.div key={m.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.25 }}>
-                  <MarketCard m={m} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        )}
+      <section className="mt-10">
+        <SectionTitle
+          title="Live"
+          to="/live"
+          onPrev={() => setLivePage((p) => (p - 1 + upcoming.length) % upcoming.length)}
+          onNext={() => setLivePage((p) => (p + 1) % upcoming.length)}
+          extra={
+            <span className="hidden items-center gap-3 border-r border-white/10 pr-3 sm:flex">
+              <SlidersHorizontal className="h-4 w-4" />
+              <Bookmark className="h-4 w-4" />
+              <HelpCircle className="h-4 w-4" />
+              <Link to="/proposals?create=1" aria-label="Start a debate" className="hover:text-ink">
+                <Plus className="h-4 w-4" />
+              </Link>
+            </span>
+          }
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          {liveShown.map((e) => (
+            <EventCard key={e.id} e={e} />
+          ))}
+        </div>
       </section>
-    </>
+
+      {CATEGORIES.map((c) => (
+        <CategorySection key={c} category={c} />
+      ))}
+    </div>
   );
 }

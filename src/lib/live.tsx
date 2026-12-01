@@ -1,13 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { MARKETS, type Market } from "../data/markets";
 import { STOCKS, type OpinionStock } from "../data/stocks";
-import { randomActivity, type Activity } from "../data/feed";
 import { clamp } from "./random";
 
 interface LiveState {
   markets: Market[];
   stocks: OpinionStock[];
-  activity: Activity[];
   stats: { staked: number; backers: number; settled: number };
 }
 
@@ -17,9 +15,6 @@ const LiveCtx = createContext<LiveState | null>(null);
 export function LiveProvider({ children }: { children: ReactNode }) {
   const [markets, setMarkets] = useState(MARKETS);
   const [stocks, setStocks] = useState(STOCKS);
-  const [activity, setActivity] = useState<Activity[]>(() =>
-    Array.from({ length: 10 }, (_, i) => randomActivity(MARKETS, STOCKS, Date.now() - (i + 1) * 47_000)),
-  );
   const [stats, setStats] = useState({ staked: 4_200_000, backers: 18_400, settled: 1_240 });
 
   // Markets: split drifts, pools grow.
@@ -72,18 +67,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(id);
   }, []);
 
-  // Activity: new item every 3–6s.
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      setActivity((a) => [randomActivity(MARKETS, STOCKS), ...a].slice(0, 30));
-      t = setTimeout(tick, 3000 + Math.random() * 3000);
-    };
-    t = setTimeout(tick, 2500);
-    return () => clearTimeout(t);
-  }, []);
-
-  const value = useMemo(() => ({ markets, stocks, activity, stats }), [markets, stocks, activity, stats]);
+  const value = useMemo(() => ({ markets, stocks, stats }), [markets, stocks, stats]);
   return <LiveCtx.Provider value={value}>{children}</LiveCtx.Provider>;
 }
 

@@ -2,36 +2,58 @@ import { CONFIG } from "../config";
 
 const T = `$${CONFIG.ticker}`;
 
-export const HERO_STATS = [
-  { label: "Staked", value: 4_200_000, format: "usd" as const },
-  { label: "Backers", value: 18_400, format: "num" as const },
-  { label: "Debates settled", value: 1_240, format: "num" as const },
-];
-
 export const FAQ = [
   {
     q: `What is ${CONFIG.brandName}?`,
-    a: `${CONFIG.brandName} is a market for opinions. Instead of betting on facts that a referee can check, you stake on debates: "Messi or Ronaldo", "pineapple on pizza", "Solana or Ethereum". The crowd's capital decides the outcome.`,
+    a: `${CONFIG.brandName} is an Opinion Market: a place to trade the arguments no referee can settle. Prediction markets ask "will this happen?"; ${CONFIG.brandName} asks "who's right?". Back your view on music, sport, tech, culture and everything people argue about.`,
   },
   {
-    q: "How are debates settled?",
-    a: "Every debate has a countdown. When it hits zero, the side holding the larger share of staked value wins. Winners split the pool pro rata to their stake, minus a small protocol fee. No oracle or committee is involved, only conviction backed by capital.",
+    q: "What is an Opinion Market?",
+    a: `A market for subjective questions like "greatest footballer ever?" or "best album of the decade?", where no official result exists. Prediction markets need a future event with a checkable answer; Opinion Markets are settled by the crowd. ${CONFIG.brandName} is built for exactly that.`,
+  },
+  {
+    q: "How do markets settle?",
+    a: "There's no oracle and no judge. Each outcome has a price that moves as people trade. When one outcome holds at least 60% through the closing window, the market locks it in as the winner. Sustained conviction settles it, not one lucky moment.",
+  },
+  {
+    q: `Is ${CONFIG.brandName} gambling?`,
+    a: "No. There's no house and no random draw. You trade a view you can research and argue for, against other people, and you can exit your position any time before a market settles. Results come from the crowd's sustained conviction, not chance.",
+  },
+  {
+    q: "How do winners get paid?",
+    a: `A small fee on every trade fills the market's prize pool. When the market settles, backers of the winning outcome split that pool by stake, and the losing side funds the payout. Winnings go straight to your own wallet.`,
+  },
+  {
+    q: "How do creators and early backers earn?",
+    a: "A slice of every trade's fee goes to the people who backed a debate early, split by how much each one put in. The busier a market gets, the more its early backers earn, including the creator.",
   },
   {
     q: "What's an Opinion Stock?",
-    a: "When a debate settles, the winning take is minted as a token, for example $JOLLOF or $HARDG, and seeded into an AMM pool with part of the prize. Anyone can trade it. Early backers of the winning side receive the stock plus a share of its trading fees forever.",
+    a: "When a market settles, the winning take is minted as a token with its own price and chart. Anyone can trade it. Early backers of the winning side receive the stock and a share of its trading fees for as long as it trades.",
+  },
+  {
+    q: "What are the fees?",
+    a: `${CONFIG.protocolFeePct}% per trade (a placeholder until launch). It isn't lost: it fills prize pools and rewards early backers, so it flows back to the people trading. There's no house edge.`,
   },
   {
     q: `What does ${T} do?`,
-    a: `${T} is the protocol token. Stake it on debates, earn a share of every settled pool, and unlock premium debates. A cut of all protocol fees buys back and burns ${T}, so platform activity flows straight to holders.`,
+    a: `${T} is the protocol token. Stake it on debates, earn a share of protocol fees and unlock premium debates. Part of every fee buys back and burns ${T}.`,
   },
   {
-    q: "Is it on Solana?",
-    a: `Yes. ${CONFIG.brandName} runs on Solana for sub-second settlement and fees measured in fractions of a cent, so staking $5 on a debate makes sense.`,
+    q: "Do I need a wallet to look around?",
+    a: "No. Every market, chart and leaderboard is open right now without connecting anything. A wallet is only needed to trade once markets go live.",
   },
   {
-    q: "When is launch?",
-    a: `${T} launches fairly on pump.fun with no presale and no team allocation. Follow us on X for the exact time. The contract address appears on this site the moment it is live.`,
+    q: `What chain is ${CONFIG.brandName} on?`,
+    a: `${CONFIG.chain}, chosen for fast confirmations and fees measured in fractions of a cent, so a five-dollar trade makes sense. Your funds stay in your own wallet.`,
+  },
+  {
+    q: "When does it launch?",
+    a: `${T} launches fairly on pump.fun with no presale and no team allocation. Follow us on X for the exact time; the contract address appears on this site the moment it's live.`,
+  },
+  {
+    q: "What happens to the demo data at launch?",
+    a: "Everything shown before launch is demo data that illustrates the product. At launch, markets, pools and leaderboards switch to live on-chain activity.",
   },
 ];
 
@@ -42,78 +64,50 @@ export const UTILITY = [
   { title: "Create premium debates", body: `Holding ${T} unlocks premium debates: featured placement, custom durations and creator fee share.`, icon: "crown" },
 ];
 
-export const WHY = [
-  {
-    title: "Facts got markets. Opinions didn't.",
-    body: "Prediction markets price what a referee can confirm. But most of what people argue about has no referee. We built the arena for everything else.",
-  },
-  {
-    title: "Conviction should pay",
-    body: "Hot takes are free and worthless. Here every take has a price, a pool and a payout, so the loudest voice isn't the winner. The best-backed one is.",
-  },
-  {
-    title: "Winning takes keep earning",
-    body: "A settled debate doesn't disappear. It becomes an Opinion Stock with its own chart, liquidity and holders, and early backers earn fees on every trade.",
-  },
-];
-
-export const HOW_STEPS = [
-  {
-    title: "Debate opens",
-    lead: "Anyone can ask the question.",
-    body: "A creator posts a debate with two sides and a countdown. Seed stake goes in and the split starts at the creator's line.",
-  },
-  {
-    title: "Consensus builds",
-    lead: "Every stake moves the line.",
-    body: "Backers pick a side. The split, the pool and the payout odds update live, and late money pays a premium for joining the crowd.",
-  },
-  {
-    title: "Winners mint Opinion Stocks",
-    lead: "The settled take goes public.",
-    body: "At zero, the majority-stake side wins the pool. The winning take is minted as a tradable token, and its first backers earn its fees.",
-  },
-];
-
 export const DOCS = [
   {
     id: "overview",
     title: "Overview",
     body: [
-      `${CONFIG.brandName} is an opinion market on ${CONFIG.chain}. Users stake on two-sided debates. At close, the side with the larger share of staked value wins the pool.`,
-      "Unlike fact-based prediction markets, there is no oracle and no resolution committee. Consensus is the outcome, and it is measured in capital, not votes.",
+      `${CONFIG.brandName} is an Opinion Market on ${CONFIG.chain}: a market for the debates no referee can settle. Prediction markets ask what will happen; ${CONFIG.brandName} asks what people actually believe, and lets them back it.`,
+      "There is no oracle and no resolution committee. Each outcome has a price that moves as people trade, and sustained crowd conviction decides the winner.",
     ],
   },
   {
-    id: "debates",
-    title: "Debates",
+    id: "proposals",
+    title: "Proposals",
     body: [
-      "A debate has a question, two sides (A and B), a category, a duration between 6 hours and 90 days, and an initial creator stake.",
-      "The live split shows each side's share of total stake. Payout odds are derived from the split: the smaller side pays more per dollar if it wins.",
+      "Anyone can propose a debate: a question, two to five outcomes, a category and optional context. A proposal goes live once backers fund it to its target.",
+      "Backing a proposal early is how you share in its future volume: a slice of every trade's fee goes to early backers, split by how much each one put in.",
     ],
   },
   {
     id: "settlement",
     title: "Settlement",
     body: [
-      "When the countdown ends, staking freezes and the side holding more value wins. Ties (exactly 50/50) refund every backer.",
-      `Winners receive their stake plus a pro-rata share of the losing side, minus a ${CONFIG.protocolFeePct}% protocol fee.`,
-      "A late-stake curve applies in the final hour so last-second swings cost more and front-running the close is unprofitable.",
+      "Each outcome's price is its share of the total stake, so the percentages always add up to 100.",
+      "A market settles when one outcome holds at least 60% through the closing window, so a late spike can't fake a result. If no side holds the line by the deadline, the side leading at the close wins.",
+      `Backers of the winning outcome split the prize pool by stake. The pool is filled by a ${CONFIG.protocolFeePct}% fee on every trade, and the losing side funds the payout.`,
     ],
   },
   {
     id: "stocks",
     title: "Opinion Stocks",
     body: [
-      "Every settled debate mints an Opinion Stock named after the winning take. 10% of the pool seeds its liquidity on the AMM.",
-      "Winning backers receive stock in proportion to stake and time-weighting, so earlier conviction earns more. Holders earn the pool's swap fees.",
+      "When a market settles, the winning take is minted as an Opinion Stock with its own price, chart and holders. Part of the pool seeds its liquidity.",
+      "Winning backers receive stock in proportion to their stake and how early they backed. Holders earn a share of the stock's trading fees for as long as it trades.",
     ],
+  },
+  {
+    id: "live",
+    title: "Live debates",
+    body: ["Live events (finals, keynotes, award nights) open short debates that run while the event happens. They settle on the same rules as every other market."],
   },
   {
     id: "fees",
     title: "Fees",
     body: [
-      `A ${CONFIG.protocolFeePct}% fee is taken from settled pools and Opinion Stock swaps. It is split as: ${CONFIG.feeSplit.map((f) => `${f.pct}% ${f.label.toLowerCase()}`).join(", ")}.`,
+      `A ${CONFIG.protocolFeePct}% fee applies to each trade and Opinion Stock swap. It fills prize pools and rewards early backers; the protocol share is split ${CONFIG.feeSplit.map((f) => `${f.pct}% ${f.label.toLowerCase()}`).join(", ")}.`,
       "Fee parameters shown here are design placeholders and will be published on-chain at launch.",
     ],
   },
@@ -122,7 +116,23 @@ export const DOCS = [
     title: `${T} token`,
     body: [
       `${T} has a fixed supply of ${CONFIG.totalSupply.toLocaleString("en-US")} and launches via ${CONFIG.launchType.toLowerCase()}. Team allocation: ${CONFIG.teamAllocation}.`,
-      `Use it to stake on debates, earn fee share, unlock premium debates, and vote on featured categories.`,
+      `Stake it on debates, earn a share of protocol fees, and unlock premium debates. Part of every fee buys back and burns ${T}.`,
+    ],
+  },
+  {
+    id: "risk",
+    title: "Risk disclosure",
+    body: [
+      "Opinion Markets carry risk. Prices move with the crowd, and you can lose the full amount you stake. Only stake what you can afford to lose.",
+      `Nothing on this site is financial advice. ${T} is a utility token with no promise of value.`,
+    ],
+  },
+  {
+    id: "demo",
+    title: "Demo notice",
+    body: [
+      "Everything shown before launch is demo data: markets, prices, pools, traders and leaderboards illustrate how the product works and are not on-chain activity.",
+      "At launch the app switches to live data and the contract address appears on this site.",
     ],
   },
 ];

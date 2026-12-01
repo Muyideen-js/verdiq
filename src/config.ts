@@ -45,12 +45,12 @@ export const CONFIG = {
   team: [] as { name: string; role: string; x?: string; bio: string }[],
 
   colors: {
-    bg: "#0A0A12",
-    surface: "#14141F",
-    primary: "#7C5CFF",
-    accent: "#FF4D8D",
-    text: "#F2F2F7",
-    muted: "#8A8AA3",
+    bg: "#080808",
+    surface: "#151515",
+    primary: "#2F5BFF",
+    accent: "#8EA6FF",
+    text: "#F7F7F7",
+    muted: "#A1A1A1",
   },
 };
 
