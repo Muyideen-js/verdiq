@@ -4,7 +4,7 @@ import { Bookmark, CheckCircle2, Clock, Flame, Globe, HelpCircle, LayoutGrid, Ra
 import { CATEGORIES, type Category } from "../../data/markets";
 import { useLive } from "../../lib/live";
 import { hashStr } from "../../lib/random";
-import { LogoMark } from "../ui";
+import { Logo } from "../ui";
 import { CONFIG } from "../../config";
 import { MarketCard } from "../app/Cards";
 import { FeaturedMarket, HotTakes, PrizePools } from "../app/Featured";
@@ -51,8 +51,7 @@ export function AppPreview() {
       <div className="p-3 sm:p-4">
         <div className="flex items-center gap-5 px-1">
           <Link to="/markets" className="flex items-center gap-1.5">
-            <LogoMark className="h-6 w-6" />
-            <span className="text-xl font-extrabold lowercase tracking-[-0.05em]">{CONFIG.brandName}</span>
+            <Logo size="sm" />
           </Link>
           <div className="relative hidden items-center gap-5 text-sm md:flex">
             <Link to="/markets" className="font-medium text-ink">

@@ -7,8 +7,8 @@ import { useNow } from "../lib/useNow";
 import type { Category } from "../data/markets";
 import { CONFIG } from "../config";
 
-/* ── Logo: split-circle mark + wordmark ───────────────────── */
-/** The mark: a V drawn as a verdict tick. The faded stroke is the losing side, the bold one the winner. */
+/* ── Logo ─────────────────────────────────────────────────── */
+/** The square mark: the wordmark's own v, white on the brand blue. */
 export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
   const id = useId();
   return (
@@ -21,20 +21,42 @@ export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
       </defs>
       <rect width="40" height="40" rx="11" fill={`url(#${id})`} />
       <rect x="1" y="1" width="38" height="19" rx="10" fill="#fff" opacity=".07" />
-      <path d="M10.5 12.5 17.6 28" stroke="#fff" strokeOpacity=".5" strokeWidth="5.2" strokeLinecap="round" />
-      <path d="M17.6 28 29.5 9.5" stroke="#fff" strokeWidth="5.2" strokeLinecap="round" />
+      <path d="M8.5 11 H15.4 L19.9 24.6 L24.4 11 H31.5 L23.6 31 H16.4 Z" fill="#fff" />
     </svg>
   );
 }
 
+/**
+ * The wordmark: custom heavy lowercase letters, no icon, with the i's dot
+ * set as a blue block (the verdict). Drawn, not typeset, so it renders the
+ * same everywhere.
+ */
 export function Logo({ size = "md" }: { size?: "md" | "lg" | "sm" }) {
-  const box = size === "lg" ? "h-8 w-8" : size === "sm" ? "h-5 w-5" : "h-7 w-7";
-  const text = size === "lg" ? "text-[28px]" : size === "sm" ? "text-lg" : "text-[24px]";
+  const id = useId();
+  const h = size === "lg" ? 32 : size === "sm" ? 20 : 26;
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <LogoMark className={box} />
-      <span className={`font-display font-extrabold lowercase tracking-[-0.05em] ${text}`}>{CONFIG.brandName}</span>
-    </span>
+    <svg viewBox="0 -1 80 28" height={h} width={(h * 80) / 28} role="img" aria-label={CONFIG.brandName} className="block">
+      <defs>
+        <mask id={id} maskUnits="userSpaceOnUse" x="0" y="-1" width="80" height="28">
+          <rect x="0" y="-1" width="80" height="28" fill="#fff" />
+          <path d="M22.1 14.3 H30.5 V16.4 L25.6 21.6 Z" fill="#000" />
+        </mask>
+      </defs>
+      <g fill="currentColor" fillRule="evenodd">
+        <path d="M0 6 H4.5 L6.9 13.6 L9.3 6 H13.8 L9.1 20 H4.7 Z" />
+        <g mask={`url(#${id})`}>
+          <path d="M22.1 5.8 a7.2 7.2 0 1 1 0 14.4 a7.2 7.2 0 1 1 0 -14.4 Z M22.1 9.6 a3.4 3.4 0 1 0 0 6.8 a3.4 3.4 0 1 0 0 -6.8 Z" />
+          <rect x="15.4" y="11.5" width="13.4" height="2.8" />
+        </g>
+        <path d="M31 6 H35.2 V9.4 C36.4 6.9 38.2 5.8 41.2 5.8 V9.6 C37.6 9.7 35.2 11 35.2 14.6 V20 H31 Z" />
+        <path d="M49.4 5.8 a7.2 7.2 0 1 1 0 14.4 a7.2 7.2 0 1 1 0 -14.4 Z M49.4 9.6 a3.4 3.4 0 1 0 0 6.8 a3.4 3.4 0 1 0 0 -6.8 Z" />
+        <path d="M52.6 0 H56.8 V20 H52.6 Z" />
+        <path d="M59.2 6 H63.4 V20 H59.2 Z" />
+        <path d="M72.4 5.8 a7.2 7.2 0 1 1 0 14.4 a7.2 7.2 0 1 1 0 -14.4 Z M72.4 9.6 a3.4 3.4 0 1 0 0 6.8 a3.4 3.4 0 1 0 0 -6.8 Z" />
+        <path d="M75.6 6 H79.8 V25 L75.6 27 Z" />
+      </g>
+      <rect x="59.2" y="0" width="4.2" height="4.2" rx="0.6" fill="#3D63FF" />
+    </svg>
   );
 }
 

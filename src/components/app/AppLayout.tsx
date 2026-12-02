@@ -8,7 +8,7 @@ import { useLive } from "../../lib/live";
 import { usd } from "../../lib/format";
 import { CABlock, XIcon } from "../CABlock";
 import { useWallet } from "../WalletModal";
-import { LogoMark } from "../ui";
+import { Logo, LogoMark } from "../ui";
 import { Art } from "./Art";
 
 /** Page gutter used across the app. */
@@ -108,8 +108,12 @@ function AppNav({ onSearch }: { onSearch: () => void }) {
   return (
     <div className={`${APP_WRAP} flex h-16 items-center gap-6`}>
       <Link to="/" aria-label={`${CONFIG.brandName} home`} className="flex shrink-0 items-center gap-1.5">
-        <LogoMark className="h-7 w-7" />
-        <span className="hidden text-[24px] font-extrabold lowercase tracking-[-0.05em] sm:inline">{CONFIG.brandName}</span>
+        <span className="sm:hidden">
+          <LogoMark className="h-7 w-7" />
+        </span>
+        <span className="hidden sm:block">
+          <Logo />
+        </span>
       </Link>
       <span className="hidden h-5 w-px bg-white/15 lg:block" />
       <nav className="hidden items-center gap-5 lg:flex" aria-label="App">
