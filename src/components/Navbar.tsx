@@ -11,7 +11,6 @@ const LINKS = [
   { href: "#about", label: "About" },
   { href: "#how", label: "How it works" },
   { href: "#team", label: "Team" },
-  { href: "#tokenomics", label: "Tokenomics" },
 ];
 const APP = [
   { to: "/markets", label: "Markets" },

@@ -8,6 +8,8 @@ import { AppPreview } from "../components/landing/AppPreview";
 import { MarketCard } from "../components/app/Cards";
 import { TokenomicsSection } from "../components/TokenomicsSection";
 import { Faq } from "../components/Faq";
+import { HalftonePortrait } from "../components/landing/HalftonePortrait";
+import { ScrollWords } from "../components/landing/ScrollWords";
 import { Avatar, DotField, GlowButton, LogoMark, MASKS, Reveal } from "../components/ui";
 import { useToast } from "../components/Toast";
 
@@ -36,7 +38,7 @@ function Hero() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-[620px] font-display text-[44px] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[64px]"
         >
-          Opinion markets for every argument.
+          Opinion Markets for every debate.
         </motion.h1>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.7 }} className="mt-7 rounded-full border border-white/[0.09] bg-black/50 px-5 py-3 text-sm font-medium backdrop-blur">
           Fair launch · 0% team tokens · Built on {CONFIG.chain}
@@ -55,23 +57,26 @@ function About() {
     {
       icon: <Sprout className="h-4 w-4 text-accent" />,
       label: `Why ${CONFIG.brandName} exists`,
-      body: `The internet is built on opinions, and almost none of them carry any weight. Posting a take costs nothing and getting it wrong costs nothing, so the loudest voice beats the most accurate one and nobody keeps track. ${CONFIG.brandName} is here to change that.`,
+      body: `The internet runs on opinions, and almost none of them cost anything. Posting a take is free, and so is being wrong about it, so the loudest voice wins instead of the most accurate one, and nobody keeps score. ${CONFIG.brandName} exists to change that.`,
     },
     {
       icon: <Rocket className="h-4 w-4 text-[#FF7A45]" />,
       label: "What we are building",
-      body: `${CONFIG.brandName} gives every opinion a price. Once backing a side costs real money, the views that hold up start to mean something, and being right builds a record you can point to, not just a screenshot.`,
+      body: `${CONFIG.brandName} puts a price on having an opinion. When backing one costs real money, the opinions that hold up actually mean something, and being right earns you a track record, not just bragging rights.`,
     },
   ];
   return (
-    <section id="about" className={`${WRAP} scroll-mt-24 space-y-20 py-28`}>
+    <section id="about" className={`${WRAP} relative scroll-mt-24 space-y-16 pb-28 pt-[167px]`}>
+      <div className="pointer-events-none absolute right-[8%] top-[46%] hidden h-[180px] w-[300px] opacity-70 lg:block">
+        <DotField paint={MASKS.field} gap={13} r={2.4} max={0.22} />
+      </div>
       {blocks.map((b) => (
-        <Reveal key={b.label}>
-          <p className="flex items-center gap-2 text-[17px] font-medium uppercase text-muted">
+        <div key={b.label} className="relative">
+          <p className="flex items-center gap-2 text-[18px] font-medium uppercase leading-7 tracking-[-0.01em] text-muted">
             {b.icon} {b.label}
           </p>
-          <p className="mt-5 max-w-[530px] text-[22px] leading-[1.42] tracking-[-0.01em] sm:text-[23px]">{b.body}</p>
-        </Reveal>
+          <ScrollWords text={b.body} className="mt-5 max-w-[520px] text-[22px] leading-[1.34] tracking-[-0.02em] sm:text-[24px]" />
+        </div>
       ))}
     </section>
   );
@@ -92,16 +97,16 @@ function AnyDebate() {
   const byId = (id: string) => markets.find((m) => m.id === id) ?? markets[0];
   const [left, mid, right] = [byId("kendrick-or-drake"), byId("messi-or-ronaldo"), byId("remote-work-2030")];
   return (
-    <section className="relative overflow-hidden py-28">
+    <section className="relative overflow-hidden pb-[276px] pt-28">
       <div className="pointer-events-none absolute inset-x-0 top-24 h-[520px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_55%,black,transparent)]">
         <DotField paint={MASKS.globe} gap={13} r={3} max={0.32} />
       </div>
       <span className="drift pointer-events-none absolute left-[14%] top-[58%] h-12 w-12 rounded-full bg-[#c98a4b]/40 blur-md" />
       <span className="drift pointer-events-none absolute right-[14%] top-[36%] h-14 w-14 rounded-full bg-white/15 blur-md" style={{ animationDelay: "-4s" }} />
       <Reveal className={`${WRAP} relative text-center`}>
-        <h2 className="mx-auto max-w-[520px] font-display text-[36px] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[48px]">If people fight about it, it can be a market.</h2>
-        <p className="mx-auto mt-5 max-w-[590px] text-[15px] leading-relaxed text-ink/80">
-          Sport, music, money, tech, taste. Wherever there's a real disagreement and no clean answer, there's a market ready to open.
+        <h2 className="mx-auto max-w-[594px] font-display text-[36px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[48px]">If people argue about it, it can be a market.</h2>
+        <p className="mx-auto mt-6 max-w-[594px] text-[16px] leading-6 text-muted">
+          Sports, politics, crypto, culture, taste. Anywhere there's a real disagreement and no clean answer, there's a market waiting to be made.
         </p>
       </Reveal>
       <div className="relative mx-auto mt-16 flex max-w-[900px] items-center justify-center px-4">
@@ -144,9 +149,9 @@ function PocketCard() {
                 <LogoMark className="h-6 w-6" />
               </span>
               <p className="font-display text-[28px] font-bold leading-[1.05] tracking-[-0.04em] sm:text-[32px]">
-                Browse debates.
+                Search debates.
                 <br />
-                Back a side.
+                Follow trends.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -201,6 +206,14 @@ function PocketCard() {
 }
 
 /* ── How it works ─────────────────────────────────────────── */
+/** Backers popping in around the "debate starts" card. Demo handles. */
+const BACKERS = [
+  { who: "Mark112", amt: "$125.50", c: "linear-gradient(135deg,#4f7bff,#1d3fd8)", pos: { left: "56%", top: 40 } },
+  { who: "jules.eth", amt: "$80.00", c: "linear-gradient(135deg,#ffb23f,#e0700f)", pos: { right: 6, top: 124 } },
+  { who: "0xKade", amt: "$210.00", c: "linear-gradient(135deg,#2bd49a,#0d8a5f)", pos: { left: 4, top: 200 } },
+  { who: "Mara", amt: "$300.00", c: "linear-gradient(135deg,#b07bff,#6a2fe0)", pos: { right: 22, top: 246 } },
+];
+
 function ConsensusArt() {
   return (
     <svg viewBox="0 0 400 240" className="h-full w-full" aria-hidden>
@@ -222,14 +235,31 @@ function ConsensusArt() {
 function HowItWorks() {
   const cards = [
     {
-      lead: "Debate opens.",
-      body: "Anyone can pitch a debate. Once enough people back it, it goes live with a price you can trade against from the very first position.",
+      lead: "Debate starts.",
+      body: "Anyone can propose a debate. Once enough people back it, it goes live, with a price to trade against from the very first position.",
       art: (
         <>
           <div className="absolute inset-0 opacity-80">
             <DotField paint={MASKS.field} gap={9} r={2.2} max={0.22} />
           </div>
-          <div className="relative mx-5 mt-14 rounded-2xl border border-white/10 bg-[#161616] p-4 shadow-2xl">
+          {BACKERS.map((b, i) => (
+            <motion.div
+              key={b.who}
+              initial={{ opacity: 0, scale: 0.8, y: 8 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6 + i * 0.35, type: "spring", stiffness: 260, damping: 20 }}
+              className="absolute z-20 flex items-center gap-2 rounded-lg border border-white/10 bg-[#222]/95 px-2.5 py-1.5 shadow-xl backdrop-blur"
+              style={b.pos}
+            >
+              <span className="h-5 w-5 rounded-full" style={{ background: b.c }} />
+              <span className="leading-tight">
+                <span className="block text-[8.5px] text-muted">{b.who} backed</span>
+                <span className="block text-[11px] font-semibold">{b.amt}</span>
+              </span>
+            </motion.div>
+          ))}
+          <div className="relative mx-5 mt-[70px] rounded-2xl border border-white/10 bg-[#161616] p-4 shadow-2xl">
             <div className="flex items-start justify-between">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-sm font-bold">HD</span>
               <span className="flex gap-1.5">
@@ -261,8 +291,8 @@ function HowItWorks() {
       ),
     },
     {
-      lead: "Consensus forms.",
-      body: "Money moves to the side people really believe in. One outcome has to hold the lead long enough that a sudden spike can't fake it.",
+      lead: "Consensus builds.",
+      body: "Money flows toward the side people actually believe in. One outcome has to hold the lead long enough that a quick spike can't fake it.",
       art: (
         <div className="absolute inset-x-0 top-12 h-56">
           <ConsensusArt />
@@ -270,8 +300,8 @@ function HowItWorks() {
       ),
     },
     {
-      lead: "Debate settles.",
-      body: `Once consensus holds, the market settles on-chain by itself. No oracle, no referee, and nobody at ${CONFIG.brandName} who can tip the result.`,
+      lead: "Debate settled.",
+      body: `When consensus holds, the market settles on-chain, on its own. No oracle, no referee, and no one at ${CONFIG.brandName} who can tip the result.`,
       art: (
         <>
           <div className="absolute inset-0 opacity-90">
@@ -301,24 +331,24 @@ function HowItWorks() {
     },
   ];
   return (
-    <section id="how" className={`${WRAP} scroll-mt-20 py-28`}>
+    <section id="how" className={`${WRAP} scroll-mt-20 pb-28 pt-[14px]`}>
       <Reveal className="text-center">
         <span className="eyebrow">How it works</span>
         <h2 className="mt-3 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[56px]">
           Put your money
           <br />
-          <span className="bg-gradient-to-r from-[#8EA6FF] to-[#5B7CFF] bg-clip-text text-transparent">where your opinion is.</span>
+          <span className="text-[#7C95F5]">where your mouth is.</span>
         </h2>
-        <p className="mx-auto mt-5 max-w-[560px] text-[15px] leading-relaxed text-ink/80">
-          Each market is a live argument. Pick the side you believe in, and the crowd's conviction settles it on-chain, with no house edge and no oracle.
+        <p className="mx-auto mt-5 max-w-[576px] text-[16px] leading-6 text-muted">
+          Every market is a real debate. Back the side you believe in, and the crowd's conviction settles it on-chain, with no house edge and no oracle.
         </p>
       </Reveal>
-      <div className="mt-14 grid gap-4 md:grid-cols-3">
+      <div className="mt-[52px] grid gap-4 md:grid-cols-3">
         {cards.map((c, i) => (
           <Reveal key={c.lead} delay={i * 0.1}>
-            <div className="panel flex h-full min-h-[460px] flex-col overflow-hidden bg-[#141414]">
-              <div className="relative h-[300px] overflow-hidden">{c.art}</div>
-              <p className="mt-auto p-6 text-[17px] leading-[1.45]">
+            <div className="flex h-full min-h-[477px] flex-col overflow-hidden rounded-[20px] bg-[#141414]">
+              <div className="relative h-[335px] overflow-hidden">{c.art}</div>
+              <p className="mt-auto px-6 pb-6 text-[18px] leading-6 tracking-[-0.01em]">
                 <span className="font-semibold text-ink">{c.lead}</span> <span className="text-muted">{c.body}</span>
               </p>
             </div>
@@ -330,14 +360,51 @@ function HowItWorks() {
 }
 
 /* ── Team ─────────────────────────────────────────────────── */
-const DEFAULT_TEAM = [
-  { name: "Anon", role: "Founder · Product", bio: "Owns how debates are proposed, funded and settled, and how a winning take becomes an Opinion Stock. Spends most days inside the markets, watching how people argue." },
-  { name: "Anon", role: "Co-founder · Engineering", bio: "Builds the settlement engine and the real-time data behind every chart, price and payout, with speed and reliability ahead of everything else." },
-  { name: "Anon", role: "Co-founder · Design", bio: "Designs every screen, from the first tap on a debate to the final payout, so backing a side feels as quick as posting a reply." },
+/* Names and faces go public at launch: until then each seat is an anon,
+   shown masked (generated portraits, no real or invented faces) through
+   the portrait screen. Fill CONFIG.team, with `photo` a cut-out PNG under
+   public/team/, to show the real people. */
+const DEFAULT_TEAM: TeamMember[] = [
+  { name: "Anon", role: "Founder · CEO", photo: "/team/anon-hood-grey.png", bio: "Sets the direction: which debates deserve a market, how they settle, and how a winning take becomes an Opinion Stock. Spends most days inside the markets, watching how people argue." },
+  { name: "Anon", role: "Co-founder · CPO", photo: "/team/anon-helmet.png", bio: "Owns the product from the first tap on a debate to the final payout, so backing a side feels as quick as posting a reply. Obsessed with real-time trading interfaces and charting." },
+  { name: "Anon", role: "Co-founder · CTO", photo: "/team/anon-hood-dark.png", bio: "Builds the settlement engine and the real-time data behind every chart, price and payout, with speed and reliability ahead of everything else." },
+  { name: "Anon", role: "CMO · Marketing", photo: "/team/anon-vr.png", bio: "Runs how people find the markets: the launch, the community, and the takes worth sharing. Measures everything by who comes back the next day." },
+  { name: "Anon", role: "Head of Growth · Marketing", photo: "/team/anon-beanie.png", bio: "Works on partnerships and distribution, bringing new crowds and new debates onto the board, and making the first trade easy for people who have never held a wallet." },
+  { name: "Anon", role: "Platform Engineer", photo: "/team/anon-astronaut.png", bio: "Looks after the infrastructure under the markets: indexing, uptime and the systems that keep prices live while thousands of people trade at once." },
+  { name: "Anon", role: "Senior Backend Engineer", photo: "/team/anon-mask.png", bio: `Builds the services and type-safe SDKs that connect the app to ${CONFIG.chain} programs, with a focus on event-driven systems that never drop a trade.` },
 ];
 
+type TeamMember = { name: string; role: string; x?: string; bio: string; photo?: string };
+
+function TeamCard({ t, i }: { t: TeamMember; i: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, delay: (i % 4) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      className="flex w-full flex-col rounded-[16px] border border-white/[0.07] bg-gradient-to-b from-[#1a1b1f] to-[#121315] px-5 pb-6 pt-5 sm:w-[292px]"
+    >
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-[20px] font-medium leading-7 tracking-[-0.02em]">{t.name}</p>
+          <p className="text-[16px] leading-6 text-muted">{t.role}</p>
+        </div>
+        <a href={t.x ?? CONFIG.socials.x} target="_blank" rel="noreferrer" aria-label={`${t.name} on X`} className="mt-1 text-ink/85 transition hover:text-ink">
+          <XIcon className="h-4 w-4" />
+        </a>
+      </div>
+      <div className="mx-auto mt-6 flex h-[200px] w-[232px] items-end justify-center">
+        <HalftonePortrait variant={i} src={t.photo} />
+      </div>
+      <p className="mt-3 text-[14px] leading-[21px] text-[#c8c8c8]">{t.bio}</p>
+    </motion.div>
+  );
+}
+
 function Team() {
-  const team = CONFIG.team.length ? CONFIG.team : DEFAULT_TEAM;
+  const team: TeamMember[] = CONFIG.team.length ? CONFIG.team : DEFAULT_TEAM;
+  const rows = [team.slice(0, 3), team.slice(3)].filter((r) => r.length);
   const marks = [
     ["ON-CHAIN", "font-mono tracking-[0.2em] text-lg"],
     ["No Oracle", "font-serif italic text-2xl"],
@@ -349,36 +416,24 @@ function Team() {
   return (
     <section id="team" className={`${WRAP} scroll-mt-20 overflow-x-clip py-28`}>
       <Reveal className="text-center">
-        <h2 className="font-display text-[36px] font-bold tracking-[-0.04em] sm:text-[48px]">The team building {CONFIG.brandName}</h2>
-        <p className="mx-auto mt-4 max-w-[640px] text-[15px] leading-relaxed text-muted">
-          A small, focused team. Names go public at launch; until then the product does the talking: Opinion Markets that feel fast, simple and natural from the very first tap.
+        <h2 className="font-display text-[36px] font-bold leading-[52px] tracking-[-0.025em] sm:text-[48px]">The team building {CONFIG.brandName}</h2>
+        <p className="mx-auto mt-4 max-w-[672px] text-[16px] leading-6 text-[#777]">
+          We're a small team of builders from consumer crypto, trading interfaces, payments and mobile apps. Now we're building Opinion Markets that feel fast, simple, and consumer-native from day one.
         </p>
       </Reveal>
-      <div className="relative mt-16">
-        <div className="pointer-events-none absolute -inset-10 rounded-full bg-primary/[0.06] blur-3xl" />
-        <div className="relative mx-auto grid max-w-[912px] gap-4 md:grid-cols-3">
-          {team.map((t, i) => (
-            <Reveal key={t.role} delay={i * 0.08}>
-              <div className="h-full rounded-[18px] border border-white/[0.07] bg-gradient-to-b from-[#1a1b20] to-[#121316] p-5 transition hover:border-white/15">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-lg">{t.name}</p>
-                    <p className="text-[15px] text-ink/70">{t.role}</p>
-                  </div>
-                  <a href={CONFIG.socials.x} target="_blank" rel="noreferrer" aria-label={`${t.name} on X`} className="text-ink/80 hover:text-ink">
-                    <XIcon className="h-4 w-4" />
-                  </a>
-                </div>
-                <div className="relative my-4 h-[190px]">
-                  <DotField paint={MASKS.person(i)} gap={4} r={1.45} color="70,90,255" max={1} />
-                </div>
-                <p className="text-[13.5px] leading-[1.55] text-ink/85">{t.bio}</p>
-              </div>
-            </Reveal>
+      <div className="relative mt-14">
+        <div className="pointer-events-none absolute -inset-x-10 inset-y-10 rounded-full bg-primary/[0.07] blur-[100px]" />
+        <div className="relative flex flex-col items-center gap-4">
+          {rows.map((row, r) => (
+            <div key={r} className="flex w-full flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
+              {row.map((t, i) => (
+                <TeamCard key={t.role} t={t} i={r * 3 + i} />
+              ))}
+            </div>
           ))}
         </div>
       </div>
-      <Reveal className="mt-24 text-center">
+      <Reveal className="mt-[155px] text-center">
         <p className="text-xs font-medium uppercase text-muted">Built around</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 text-ink/90">
           {marks.map(([t, cls]) => (
@@ -396,7 +451,7 @@ function Team() {
 function Community() {
   const nav = useNavigate();
   const cards = [
-    { href: CONFIG.socials.x, icon: <XIcon className="h-6 w-6" />, path: X_PATH, lead: "Follow on X.", body: "Daily build updates, launches, and the hottest takes on the board." },
+    { href: CONFIG.socials.x, icon: <XIcon className="h-6 w-6" />, path: X_PATH, lead: "Follow on X.", body: "Daily build-in-public updates, launches, and market hot takes." },
     {
       href: CONFIG.socials.telegram,
       icon: (
@@ -406,14 +461,15 @@ function Community() {
       ),
       path: PLANE_PATH,
       lead: "Join Telegram.",
-      body: "Meet the community, ask anything, and get early access.",
+      body: "Hang out with the community, ask questions, get first access.",
     },
   ];
   return (
-    <section className={`${WRAP} py-24`}>
+    <section className={`${WRAP} pb-24 pt-[49px]`}>
+      <h2 className="sr-only">Help us reach more people</h2>
       <Reveal>
-        <p className="max-w-[500px] text-[22px] leading-[1.45] tracking-[-0.01em] text-muted">
-          <span className="font-medium text-ink">Help us grow the table.</span> Know someone who'd enjoy {CONFIG.brandName}? Send them this page, or come join the community.
+        <p className="max-w-[510px] text-[22px] font-medium leading-8 tracking-[-0.02em] text-[#777] sm:text-[24px]">
+          <span className="text-ink">Help us reach more people.</span> <span className="font-normal">If you know someone who'd like {CONFIG.brandName} send them this page. Or join us in the community.</span>
         </p>
       </Reveal>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -424,7 +480,7 @@ function Community() {
                 <DotField paint={MASKS.glyph(c.path)} gap={8} r={2.6} max={0.55} />
               </div>
               <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-white/10">{c.icon}</span>
-              <p className="relative max-w-[360px] text-[17px] leading-snug">
+              <p className="relative max-w-[400px] text-[18px] leading-6">
                 <span className="font-medium">{c.lead}</span> <span className="text-muted">{c.body}</span>
               </p>
             </a>
@@ -436,11 +492,11 @@ function Community() {
           <div className="pointer-events-none absolute inset-0">
             <DotField paint={MASKS.field} gap={9} r={2} max={0.12} />
           </div>
-          <h2 className="relative font-display text-[28px] font-bold tracking-[-0.04em] sm:text-[32px]">Ready to back your view?</h2>
-          <p className="relative mx-auto mt-3 max-w-sm text-[15px] text-ink/80">
-            Explore demo Opinion Markets right now.
+          <h2 className="relative font-display text-[28px] font-bold leading-9 tracking-[-0.025em] sm:text-[32px]">Ready to trade your view?</h2>
+          <p className="relative mx-auto mt-4 max-w-sm text-[16px] leading-6 text-muted">
+            Explore demo Opinion Markets before launch.
             <br />
-            No wallet or invite needed.
+            No access code required.
           </p>
           <GlowButton onClick={() => nav("/markets")} className="relative mt-8">
             Try {CONFIG.brandName}

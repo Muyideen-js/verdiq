@@ -11,7 +11,7 @@
 export const CONFIG = {
   brandName: "VERDIQ",
   ticker: "VRDQ", // shown as $VRDQ
-  tagline: "Put your money where your opinion is.",
+  tagline: "Put your money where your mouth is.",
   description:
     "VERDIQ turns debates into markets. Back a side, move the consensus, and when it settles the winning take mints an Opinion Stock that keeps trading.",
   chain: "Solana",
@@ -42,7 +42,7 @@ export const CONFIG = {
   ],
 
   /** Optional team cards. Leave empty to hide the Team section. */
-  team: [] as { name: string; role: string; x?: string; bio: string }[],
+  team: [] as { name: string; role: string; x?: string; bio: string; photo?: string }[],
 
   colors: {
     bg: "#080808",

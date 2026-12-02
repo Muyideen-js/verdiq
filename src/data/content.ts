@@ -12,7 +12,7 @@ export const FAQ = [
     a: `A market for subjective questions like "greatest footballer ever?" or "best album of the decade?", where no official result exists. Prediction markets need a future event with a checkable answer; Opinion Markets are settled by the crowd. ${CONFIG.brandName} is built for exactly that.`,
   },
   {
-    q: "How do markets settle?",
+    q: "How do Opinion Markets resolve?",
     a: "There's no oracle and no judge. Each outcome has a price that moves as people trade. When one outcome holds at least 60% through the closing window, the market locks it in as the winner. Sustained conviction settles it, not one lucky moment.",
   },
   {
@@ -20,32 +20,36 @@ export const FAQ = [
     a: "No. There's no house and no random draw. You trade a view you can research and argue for, against other people, and you can exit your position any time before a market settles. Results come from the crowd's sustained conviction, not chance.",
   },
   {
-    q: "How do winners get paid?",
+    q: "How do I get paid?",
     a: `A small fee on every trade fills the market's prize pool. When the market settles, backers of the winning outcome split that pool by stake, and the losing side funds the payout. Winnings go straight to your own wallet.`,
   },
   {
-    q: "How do creators and early backers earn?",
-    a: "A slice of every trade's fee goes to the people who backed a debate early, split by how much each one put in. The busier a market gets, the more its early backers earn, including the creator.",
+    q: "How do market creators and early backers earn?",
+    a: "A slice of every trade's fee goes to the people who backed a debate early, split by how much each one put in. The busier a market gets, the more its early backers earn, including the creator. When a market settles, the winning take becomes an Opinion Stock, and its holders share its trading fees.",
   },
   {
-    q: "What's an Opinion Stock?",
-    a: "When a market settles, the winning take is minted as a token with its own price and chart. Anyone can trade it. Early backers of the winning side receive the stock and a share of its trading fees for as long as it trades.",
-  },
-  {
-    q: "What are the fees?",
+    q: `What are ${CONFIG.brandName}'s fees?`,
     a: `${CONFIG.protocolFeePct}% per trade (a placeholder until launch). It isn't lost: it fills prize pools and rewards early backers, so it flows back to the people trading. There's no house edge.`,
+  },
+  {
+    q: "Do I need crypto experience or a wallet?",
+    a: "Not to look around. Every market, chart and leaderboard is open right now without connecting anything. A wallet is only needed to trade once markets go live.",
+  },
+  {
+    q: `What blockchain is ${CONFIG.brandName} built on?`,
+    a: `${CONFIG.chain}, chosen for fast confirmations and fees measured in fractions of a cent, so a five-dollar trade makes sense. Your funds stay in your own wallet.`,
+  },
+  {
+    q: `How is ${CONFIG.brandName} different from Polymarket or Kalshi?`,
+    a: `Prediction markets need a future event with a checkable answer and an oracle to report it. ${CONFIG.brandName} is for the questions with no official answer, like who the greatest is or what's overrated, and the crowd's sustained conviction settles them. No oracle, no referee.`,
+  },
+  {
+    q: `Is ${CONFIG.brandName} safe? Has it been audited?`,
+    a: "Before launch nothing here touches real funds: everything shown is demo data. Settlement is designed to run on-chain with no one able to tip a result, and the audit details will be published alongside the contract address.",
   },
   {
     q: `What does ${T} do?`,
     a: `${T} is the protocol token. Stake it on debates, earn a share of protocol fees and unlock premium debates. Part of every fee buys back and burns ${T}.`,
-  },
-  {
-    q: "Do I need a wallet to look around?",
-    a: "No. Every market, chart and leaderboard is open right now without connecting anything. A wallet is only needed to trade once markets go live.",
-  },
-  {
-    q: `What chain is ${CONFIG.brandName} on?`,
-    a: `${CONFIG.chain}, chosen for fast confirmations and fees measured in fractions of a cent, so a five-dollar trade makes sense. Your funds stay in your own wallet.`,
   },
   {
     q: "When does it launch?",

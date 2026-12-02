@@ -11,8 +11,8 @@ export function Faq() {
     <section id="faq" className="mx-auto w-full max-w-[1440px] scroll-mt-20 px-4 py-24 sm:px-8 lg:px-[112px]">
       <Reveal className="text-center">
         <span className="eyebrow">FAQ</span>
-        <h2 className="mt-3 font-display text-[34px] font-bold tracking-[-0.04em] sm:text-[40px]">Good questions</h2>
-        <p className="mt-3 text-[15px] text-ink/85">What people want to know before they back a side.</p>
+        <h2 className="mt-3 font-display text-[34px] font-bold leading-[50px] tracking-[-0.01em] sm:text-[40px]">Questions, answered</h2>
+        <p className="mt-3 text-[15px] text-ink/85">The things people ask most often.</p>
       </Reveal>
       <div className="mx-auto mt-12 max-w-[768px]">
         {FAQ.map((f, i) => {
