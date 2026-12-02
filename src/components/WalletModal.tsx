@@ -2,15 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, Rocket, ShieldCheck, X } from "lucide-react";
 import { CONFIG } from "../config";
+import { CHAIN } from "../lib/ca";
 
 const WalletCtx = createContext<() => void>(() => {});
 
-/** Official wallet icons, as shipped in each wallet's Solana adapter package. */
-const WALLETS = [
-  { name: "Phantom", tag: "Popular", icon: "/wallets/phantom.svg" },
-  { name: "Solflare", tag: "", icon: "/wallets/solflare.svg" },
-  { name: "Backpack", tag: "", icon: "/wallets/backpack.png" },
-];
+/** The wallets for this launch's chain (official icons, see lib/chains). */
+const WALLETS = CHAIN.wallets;
 const iconOf = (name: string) => WALLETS.find((w) => w.name === name)?.icon;
 
 type Phase = { kind: "list" } | { kind: "connecting"; wallet: string } | { kind: "soon"; wallet: string };

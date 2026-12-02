@@ -1,7 +1,7 @@
 import { Check, Copy, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { CONFIG } from "../config";
-import { getCA, tokenLinks } from "../lib/ca";
+import { CHAIN, getCA, tokenLinks } from "../lib/ca";
 import { truncateAddr } from "../lib/format";
 import { useToast } from "./Toast";
 
@@ -72,15 +72,11 @@ export function CABlock({ variant = "inline" }: { variant?: "pill" | "inline" | 
 
   const linkBtns = links && (
     <div className="flex flex-wrap gap-2">
-      <a className="btn-ghost !px-3 !py-2 text-xs" href={links.pumpFun} target="_blank" rel="noreferrer">
-        pump.fun <ExternalLink className="h-3.5 w-3.5" />
-      </a>
-      <a className="btn-ghost !px-3 !py-2 text-xs" href={links.dexScreener} target="_blank" rel="noreferrer">
-        DexScreener <ExternalLink className="h-3.5 w-3.5" />
-      </a>
-      <a className="btn-ghost !px-3 !py-2 text-xs" href={links.solscan} target="_blank" rel="noreferrer">
-        Solscan <ExternalLink className="h-3.5 w-3.5" />
-      </a>
+      {links.map((l) => (
+        <a key={l.href} className="btn-ghost !px-3 !py-2 text-xs" href={l.href} target="_blank" rel="noreferrer">
+          {l.name} <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+      ))}
     </div>
   );
 
@@ -112,7 +108,7 @@ export function CABlock({ variant = "inline" }: { variant?: "pill" | "inline" | 
   return (
     <div className="card relative overflow-hidden p-6 sm:p-8">
       <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary/20 blur-3xl" />
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted">Contract address · {CONFIG.chain}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-muted">Contract address · {CHAIN.name}</p>
       {!ca ? (
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>

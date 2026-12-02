@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, type Variants } from "framer-motion";
 import { Bookmark, CheckCircle2, Gift, Rocket, Share2, Smartphone, Sprout, Trophy } from "lucide-react";
 import { CONFIG } from "../config";
+import { CHAIN } from "../lib/ca";
 import { useLive } from "../lib/live";
 import { XIcon } from "../components/CABlock";
 import { AppPreview } from "../components/landing/AppPreview";
@@ -41,7 +42,7 @@ function Hero() {
           Opinion Markets for every debate.
         </motion.h1>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.7 }} className="mt-7 rounded-full border border-white/[0.09] bg-black/50 px-5 py-3 text-sm font-medium backdrop-blur">
-          Fair launch · 0% team tokens · Built on {CONFIG.chain}
+          Fair launch · 0% team tokens · Built on {CHAIN.name}
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.7 }} className="mt-8">
           <GlowButton onClick={() => nav("/markets")}>Try {CONFIG.brandName}</GlowButton>
@@ -371,7 +372,7 @@ const DEFAULT_TEAM: TeamMember[] = [
   { name: "Anon", role: "CMO · Marketing", photo: "/team/anon-vr.png", bio: "Runs how people find the markets: the launch, the community, and the takes worth sharing. Measures everything by who comes back the next day." },
   { name: "Anon", role: "Head of Growth · Marketing", photo: "/team/anon-beanie.png", bio: "Works on partnerships and distribution, bringing new crowds and new debates onto the board, and making the first trade easy for people who have never held a wallet." },
   { name: "Anon", role: "Platform Engineer", photo: "/team/anon-astronaut.png", bio: "Looks after the infrastructure under the markets: indexing, uptime and the systems that keep prices live while thousands of people trade at once." },
-  { name: "Anon", role: "Senior Backend Engineer", photo: "/team/anon-mask.png", bio: `Builds the services and type-safe SDKs that connect the app to ${CONFIG.chain} programs, with a focus on event-driven systems that never drop a trade.` },
+  { name: "Anon", role: "Senior Backend Engineer", photo: "/team/anon-mask.png", bio: `Builds the services and type-safe SDKs that connect the app to ${CHAIN.name} smart contracts, with a focus on event-driven systems that never drop a trade.` },
 ];
 
 type TeamMember = { name: string; role: string; x?: string; bio: string; photo?: string };

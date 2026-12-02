@@ -1,4 +1,5 @@
 import { CONFIG } from "../config";
+import { CHAIN } from "../lib/ca";
 
 const T = `$${CONFIG.ticker}`;
 
@@ -37,7 +38,7 @@ export const FAQ = [
   },
   {
     q: `What blockchain is ${CONFIG.brandName} built on?`,
-    a: `${CONFIG.chain}, chosen for fast confirmations and fees measured in fractions of a cent, so a five-dollar trade makes sense. Your funds stay in your own wallet.`,
+    a: `${CHAIN.name}, chosen for fast confirmations and low fees (paid in ${CHAIN.gas}), so a five-dollar trade makes sense. Your funds stay in your own wallet.`,
   },
   {
     q: `How is ${CONFIG.brandName} different from Polymarket or Kalshi?`,
@@ -53,7 +54,7 @@ export const FAQ = [
   },
   {
     q: "When does it launch?",
-    a: `${T} launches fairly on pump.fun with no presale and no team allocation. Follow us on X for the exact time; the contract address appears on this site the moment it's live.`,
+    a: `${T} launches fairly on ${CHAIN.name}${CHAIN.launchpad ? ` via ${CHAIN.launchpad.name}` : ""}, with no presale and no team allocation. Follow us on X for the exact time; the contract address appears on this site the moment it's live.`,
   },
   {
     q: "What happens to the demo data at launch?",
@@ -73,7 +74,7 @@ export const DOCS = [
     id: "overview",
     title: "Overview",
     body: [
-      `${CONFIG.brandName} is an Opinion Market on ${CONFIG.chain}: a market for the debates no referee can settle. Prediction markets ask what will happen; ${CONFIG.brandName} asks what people actually believe, and lets them back it.`,
+      `${CONFIG.brandName} is an Opinion Market on ${CHAIN.name}: a market for the debates no referee can settle. Prediction markets ask what will happen; ${CONFIG.brandName} asks what people actually believe, and lets them back it.`,
       "There is no oracle and no resolution committee. Each outcome has a price that moves as people trade, and sustained crowd conviction decides the winner.",
     ],
   },
@@ -119,7 +120,7 @@ export const DOCS = [
     id: "token",
     title: `${T} token`,
     body: [
-      `${T} has a fixed supply of ${CONFIG.totalSupply.toLocaleString("en-US")} and launches via ${CONFIG.launchType.toLowerCase()}. Team allocation: ${CONFIG.teamAllocation}.`,
+      `${T} has a fixed supply of ${CONFIG.totalSupply.toLocaleString("en-US")} and launches on ${CHAIN.name} as a ${CONFIG.launchType.toLowerCase()}. Team allocation: ${CONFIG.teamAllocation}.`,
       `Stake it on debates, earn a share of protocol fees, and unlock premium debates. Part of every fee buys back and burns ${T}.`,
     ],
   },

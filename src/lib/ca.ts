@@ -1,4 +1,8 @@
 import { CONFIG } from "../config";
+import { CHAINS } from "./chains";
+
+/** The chain this launch runs on. */
+export const CHAIN = CHAINS[CONFIG.chain];
 
 /**
  * Contract address. Comes ONLY from config in production.
@@ -12,10 +16,13 @@ export function getCA(): string {
   return CONFIG.TOKEN_CA.trim();
 }
 
-export function tokenLinks(ca: string) {
-  return {
-    pumpFun: CONFIG.pumpFunUrl || `https://pump.fun/coin/${ca}`,
-    dexScreener: CONFIG.dexScreenerUrl || `https://dexscreener.com/solana/${ca}`,
-    solscan: `https://solscan.io/token/${ca}`,
-  };
+/** The CA's outbound links for this chain, overrides first, duplicates dropped. */
+export function tokenLinks(ca: string): { name: string; href: string }[] {
+  const o = CONFIG.links;
+  const all = [
+    CHAIN.launchpad && { name: CHAIN.launchpad.name, href: o.launchpad || CHAIN.launchpad.url(ca) },
+    { name: CHAIN.chart.name, href: o.chart || CHAIN.chart.url(ca) },
+    { name: CHAIN.explorer.name, href: o.explorer || CHAIN.explorer.url(ca) },
+  ].filter(Boolean) as { name: string; href: string }[];
+  return all.filter((l, i) => all.findIndex((m) => m.href === l.href) === i);
 }

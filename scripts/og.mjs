@@ -10,6 +10,8 @@ const ticker = get("ticker", "VRDQ");
 const bg = get("bg", "#0A0A12");
 const primary = get("primary", "#7C5CFF");
 const accent = get("accent", "#FF4D8D");
+const CHAIN_NAMES = { solana: "Solana", bnb: "BNB Chain", elysium: "Elysium" };
+const chain = CHAIN_NAMES[get("chain", "solana")] ?? "Solana";
 
 const svg = `
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -49,7 +51,7 @@ const svg = `
   <g transform="translate(860 492)">
     <rect width="260" height="62" rx="31" fill="${primary}" fill-opacity="0.18" stroke="${primary}" stroke-opacity="0.5"/>
     <circle cx="34" cy="31" r="7" fill="${primary}"/>
-    <text x="54" y="40" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="24" fill="#F2F2F7">$${ticker} on Solana</text>
+    <text x="54" y="40" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="24" fill="#F2F2F7">$${ticker} on ${chain}</text>
   </g>
 </svg>`;
 

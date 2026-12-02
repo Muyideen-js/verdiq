@@ -1,11 +1,14 @@
+import type { ChainKey } from "./lib/chains";
+
 /**
  * ─────────────────────────────────────────────────────────────
  *  VERDIQ — SITE CONFIG (edit this file per launch)
  * ─────────────────────────────────────────────────────────────
  *  • Paste the contract address into TOKEN_CA after launch.
  *    Empty string  => every CA block shows "CA: Coming soon".
- *  • pumpFunUrl / dexScreenerUrl are optional — if left empty
- *    they are built automatically from TOKEN_CA.
+ *  • chain picks the network: "elysium" | "bnb" | "solana". Names,
+ *    gas token, wallets and every CA link follow it (src/lib/chains.ts).
+ *  • links.* are optional overrides; empty => built from TOKEN_CA.
  *  • All numbers here are design placeholders, not on-chain data.
  */
 export const CONFIG = {
@@ -14,11 +17,10 @@ export const CONFIG = {
   tagline: "Put your money where your mouth is.",
   description:
     "VERDIQ turns debates into markets. Back a side, move the consensus, and when it settles the winning take mints an Opinion Stock that keeps trading.",
-  chain: "Solana",
+  chain: "elysium" as ChainKey,
 
   TOKEN_CA: "", // empty => "CA: Coming soon"
-  pumpFunUrl: "", // optional override, e.g. https://pump.fun/coin/<CA>
-  dexScreenerUrl: "", // optional override
+  links: { launchpad: "", explorer: "", chart: "" }, // optional overrides
 
   /** Public URL of the deployed site (for link previews). On Vercel it is detected automatically. */
   siteUrl: "",
@@ -29,12 +31,12 @@ export const CONFIG = {
   },
 
   totalSupply: 1_000_000_000,
-  launchType: "Fair launch on pump.fun",
+  launchType: "Fair launch",
   teamAllocation: "0%",
   buySellTax: "0% / 0%",
   protocolFeePct: 3, // % fee taken from settled pools & stock trades (placeholder)
 
-  allocation: [{ label: "Fair launch (pump.fun)", pct: 100 }],
+  allocation: [{ label: "Fair launch", pct: 100 }],
   feeSplit: [
     { label: "Buyback & burn", pct: 50 },
     { label: "Holder rewards", pct: 30 },

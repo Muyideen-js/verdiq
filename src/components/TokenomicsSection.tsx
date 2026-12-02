@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Coins, Crown, Flame, PieChart, Repeat, Users, type LucideIcon } from "lucide-react";
 import { CONFIG } from "../config";
+import { CHAIN } from "../lib/ca";
 import { UTILITY } from "../data/content";
 import { CABlock } from "./CABlock";
 import { Reveal, SectionHead } from "./ui";
@@ -66,7 +67,7 @@ function TokenInfo() {
   const rows = [
     ["Name", CONFIG.brandName],
     ["Ticker", `$${CONFIG.ticker}`],
-    ["Chain", CONFIG.chain],
+    ["Chain", CHAIN.name],
     ["Total supply", CONFIG.totalSupply.toLocaleString("en-US")],
     ["Launch", CONFIG.launchType],
     ["Team allocation", CONFIG.teamAllocation],
